@@ -1,0 +1,29 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+
+  ratelimiter:
+    build: .
+    environment:
+      BACKEND: redis
+      REDIS_ADDR: redis:6379
+      ADDR: :8080
+      WINDOW_MS: 1000
+      USER_LIMIT: 50
+      ROUTE_LIMIT: 250
+    ports:
+      - "8080:8080"
+    depends_on:
+      - redis
+
+  loadtest:
+    build: .
+    entrypoint: ["loadtest"]
+    command: ["--url", "http://ratelimiter:8080/v1/resource", "--requests", "10000", "--concurrency", "128", "--users", "200"]
+    depends_on:
+      - ratelimiter
+    profiles:
+      - loadtest

@@ -20,7 +20,8 @@ A Go API rate limiter with per-user and per-route throttling, Redis-backed atomi
 Run locally without Redis using the mutex baseline:
 
 ```bash
-cd outputs/distributed-rate-limiter
+git clone https://github.com/ad-github1/DISTRIBUTED-RATE-LIMITER.git
+cd DISTRIBUTED-RATE-LIMITER
 BACKEND=local USER_LIMIT=5 ROUTE_LIMIT=20 go run ./cmd/ratelimiter
 ```
 

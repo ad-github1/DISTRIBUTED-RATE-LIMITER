@@ -80,4 +80,20 @@ With Redis running locally:
 sh scripts/bench.sh
 ```
 
+## Benchmark Results
+
+Environment:
+- Machine: MacBook Air
+- Requests: 20,000 synthetic requests
+- Backend comparison: local mutex baseline vs Redis Lua limiter
+- Redis: local Redis server via Homebrew
+- Date: 29 June 2026
+
+| Backend | Requests | Rejected | Rejection Rate | Throughput | p50 Latency | p95 Latency | p99 Latency | Max Latency |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Local mutex baseline | 20,000 | 0 | 0.00% | 35,155.42 req/sec | 2.089 ms | 5.835 ms | 9.087 ms | 103.013 ms |
+| Redis Lua limiter | 20,000 | 0 | 0.00% | 19,384.02 req/sec | 6.408 ms | 7.214 ms | 14.285 ms | 27.778 ms |
+
+The local mutex baseline is faster in single-process local testing, while the Redis Lua backend provides distributed atomic rate limiting across service instances with centralized state.
+
 The script compares the local mutex baseline against the Redis Lua backend under the same synthetic traffic profile.
